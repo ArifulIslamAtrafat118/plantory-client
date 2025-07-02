@@ -1,0 +1,61 @@
+import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn } from "react-icons/fa";
+import { Link } from "react-router";
+
+const Footer = () => {
+  return (
+    <footer className="pt-12 bg-green-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+      <div className="max-w-7xl mx-auto grid grid-cols-3  ">
+
+        {/* Contact Info */}
+        <div>
+          <h2 className="text-lg font-semibold mb-3">Contact</h2>
+          <p>📍 Dhaka, Bangladesh</p>
+          <p>📧 support@plantory.com</p>
+          <p>📞 +880 1234-567890</p>
+        </div>
+
+        {/* Terms & Links */}
+        <div>
+          <h2 className="text-lg font-semibold mb-3">Useful Links</h2>
+          <ul className="space-y-2">
+            <li>
+              <Link to="/terms" className="hover:text-green-600 transition">Terms & Conditions</Link>
+            </li>
+            <li>
+              <Link to="/privacy" className="hover:text-green-600 transition">Privacy Policy</Link>
+            </li>
+            <li>
+              <Link to="/faq" className="hover:text-green-600 transition">FAQ</Link>
+            </li>
+          </ul>
+        </div>
+
+        {/* Social Media */}
+        <div className="flex flex-col items-center justify-center gap-7">
+          <h2 className="text-lg font-semibold mb-3">Follow Us</h2>
+          <div className="flex gap-4">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="hover:text-green-600">
+              <FaFacebookF size={20} />
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-green-600">
+              <FaTwitter size={20} />
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-green-600">
+              <FaInstagram size={20} />
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-green-600">
+              <FaLinkedinIn size={20} />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Bar */}
+      <div className="border-t border-gray-200 dark:border-gray-700 text-center text-sm py-4">
+        © {new Date().getFullYear()} Plantory. All rights reserved.
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
