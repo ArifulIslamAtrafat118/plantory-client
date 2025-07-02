@@ -51,7 +51,7 @@ const Header = () => {
   ];
 
   return (
-    <header className="bg-white dark:bg-gray-900 shadow-md sticky top-0 z-50 pt-2">
+    <header className="bg-green-100 dark:bg-gray-900 shadow-md sticky top-0 z-50 pt-2">
       <div className="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
         <Link to="/" className="text-xl font-bold text-green-600">
           🌿 <span className="text-green-600">Plantory</span>
