@@ -13,7 +13,6 @@ const user = {
   email: "arafat@gmail.com",
 };
 
-// const isLoggedIn = true;
 const Header = () => {
   const { currentUser, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -137,7 +136,7 @@ const Header = () => {
             <ul className="space-y-4 flex flex-col ">
               {navItems.map(
                 ({ name, path, icon, private: isPrivate }) =>
-                  (!isPrivate || isLoggedIn) && (
+                  (!isPrivate || currentUser) && (
                     <li key={path} className="">
                       <NavLink
                         to={path}
@@ -156,7 +155,8 @@ const Header = () => {
                 onClick={toggleTheme}
                 className="flex items-center gap-2 text-sm hover:text-green-400"
               >
-                {darkMode ? <BsSun /> : <BsMoon />} Theme
+                {darkMode ? <BsSun /> : <BsMoon />} 
+                {darkMode? "Light": "Dark"}
               </button>
             </div>
 
