@@ -6,6 +6,9 @@ import AuthPage from "../pages/Auth/AuthPage";
 import SignIn from "../pages/Auth/SignIn";
 import ShareTipPage from "../pages/ShareTip/ShareTipPage";
 import ShareTip from "../pages/ShareTip/ShareTip";
+import ExploreGardenersPage from "../pages/ExploreGardeners/ExploreGardenersPage";
+import ExploreGardeners from "../pages/ExploreGardeners/ExploreGardeners";
+import BrowseTipsPage from "../pages/BrowseTips/BrowseTipsPage";
 
 export const router = createBrowserRouter([
   {
@@ -36,5 +39,20 @@ export const router = createBrowserRouter([
     path: "/share-tip",
     Component: ShareTipPage,
     children: [{ index: true, Component: ShareTip }],
+  },
+   {
+    path: "/browse-tips",
+    Component: BrowseTipsPage,
+    children: [{ index: true, element: <div>This browse Children</div> }],
+  },
+  {
+    path: "/explore-gardeners",
+    Component: ExploreGardenersPage,
+    children: [{ index: true, Component: ExploreGardeners }],
+  },
+  {
+    path: "/my-tips",
+    Component: BrowseTipsPage,
+    children: [{ index: true, element: <div>This browse Children</div> }],
   },
 ]);
