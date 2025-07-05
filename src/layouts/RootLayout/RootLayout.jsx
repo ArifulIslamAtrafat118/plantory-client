@@ -8,7 +8,7 @@ function RootLayout() {
     <>
       <div className="min-h-screen flex flex-col">
         <Header />
-        <div className="flex-1">
+        <div className="flex-1 bg-green-500 dark:bg-gray-900 ">
           <Outlet />
         </div>
         <Footer />
