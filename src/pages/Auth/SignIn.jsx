@@ -1,41 +1,49 @@
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  signInWithEmailAndPassword,
-  GoogleAuthProvider,
-  signInWithPopup,
-} from "firebase/auth";
 import Lottie from "lottie-react";
 import gardenAnim from "../../assets/animations/garden.json";
-import { auth } from "../../firebase/firebase.init";
 import Swal from "sweetalert2";
+import { useAuth } from "../../context/AuthContext";
+import { toast } from "react-toastify";
 
 const SignIn = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-    const navigate = useNavigate()
+  const { googleSignIn, login } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      await login(email, password);
       Swal.fire({
         icon: "success",
         text: "Sign-In successful.",
         timer: 800,
         title: "Congratulaions!",
       });
-      navigate("/");
+
+      location.state ? navigate(location.state) : navigate("/");
     } catch (error) {
       alert(error.message);
     }
   };
 
   const handleGoogleSignIn = async () => {
-    const provider = new GoogleAuthProvider();
     try {
-      await signInWithPopup(auth, provider);
-      alert("Google sign-in successful!");
+      await googleSignIn();
+      location.state ? navigate(location.state) : navigate("/");
+      toast.success("Wellcome to the Plantory World!", {
+        position: "top-center",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "colored",
+      });
     } catch (error) {
       alert(error.message);
     }
@@ -89,7 +97,11 @@ const SignIn = () => {
         </button>
         <p className="text-sm mt-4 text-center text-gray-700 dark:text-gray-300">
           Don’t have an account?{" "}
-          <Link to="/auth/sign-up" className="text-green-600 hover:underline">
+          <Link
+            to="/auth/sign-up"
+            state={location.state}
+            className="text-green-600 hover:underline"
+          >
             Register here
           </Link>
         </p>

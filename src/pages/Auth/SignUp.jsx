@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -12,6 +12,7 @@ import Lottie from "lottie-react";
 import gardenAnim from "../../assets/animations/garden.json";
 import { useAuth } from "../../context/AuthContext";
 import Swal from "sweetalert2";
+import { toast } from "react-toastify";
 
 const SignUp = () => {
   const [formData, setFormData] = useState({
@@ -20,7 +21,9 @@ const SignUp = () => {
     photoURL: "",
     password: "",
   });
-  const { currentUser, signup } = useAuth();
+  const { currentUser, signup, googleSignIn } = useAuth();
+  const location = useLocation();
+  console.log(location);
   const navigate = useNavigate();
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -42,18 +45,31 @@ const SignUp = () => {
         timer: 800,
         draggable: true,
       });
-      navigate("/");
+      location?.state.pathname
+        ? navigate(location?.state.pathname)
+        : navigate("/");
     } catch (error) {
       alert(error.message);
     }
   };
 
   const handleGoogleSignIn = async () => {
-    const provider = new GoogleAuthProvider();
     try {
-      await signInWithPopup(auth, provider);
-      alert("Google sign-in successful!");
-      navigate("/");
+      await googleSignIn();
+      location?.state.pathname
+        ? navigate(location?.state.pathname)
+        : navigate("/");
+
+      toast.success("Wellcome to the Plantory World!", {
+        position: "top-center",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "colored",
+      });
     } catch (error) {
       alert(error.message);
     }

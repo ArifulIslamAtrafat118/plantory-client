@@ -54,7 +54,7 @@ const ShareTip = () => {
         category: "Plant Care",
         availability: "Public",
       });
-      toast.success("🦄 Wow so easy!", {
+      toast.success("Thanks for sharing these great tips!", {
         position: "top-center",
         autoClose: 5000,
         hideProgressBar: false,
@@ -64,19 +64,6 @@ const ShareTip = () => {
         progress: undefined,
         theme: "colored",
       });
-      <ToastContainer
-        position="top-center"
-        autoClose={5000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick={false}
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="colored"
-        transition={Bounce}
-      />;
     }
     // console.log(resResult);
   };
