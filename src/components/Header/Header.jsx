@@ -1,5 +1,5 @@
-import { Link, NavLink } from "react-router";
-import { useEffect, useState } from "react";
+import { Link, NavLink, useNavigate } from "react-router";
+import { useEffect, useRef, useState } from "react";
 import { FiLogOut } from "react-icons/fi";
 import { FaUserCircle } from "react-icons/fa";
 import { HiOutlineMenuAlt3, HiOutlineX } from "react-icons/hi";
@@ -8,14 +8,25 @@ import { motion, AnimatePresence, convertOffsetToTimes } from "framer-motion";
 import { useAuth } from "../../context/AuthContext";
 
 const user = {
-  displayName: "Arafat",
   photoURL: "https://i.pravatar.cc/40",
-  email: "arafat@gmail.com",
 };
 
 const Header = () => {
   const { currentUser, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  // Close dropdown if clicked outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
   const [darkMode, setDarkMode] = useState(() => {
     return localStorage.getItem("theme") === "dark";
   });
@@ -32,8 +43,10 @@ const Header = () => {
   }, [darkMode]);
 
   const toggleTheme = () => setDarkMode(!darkMode);
+  const navigate = useNavigate();
   const handleLogout = () => {
     logout();
+    navigate("/");
   };
 
   const navItems = [
@@ -66,7 +79,7 @@ const Header = () => {
                 </NavLink>
               )
           )}
-          <button onClick={toggleTheme} className="ml-2">
+          <button onClick={toggleTheme} className="ml-2 cursor-pointer">
             {darkMode ? <BsSun size={18} /> : <BsMoon size={18} />}
           </button>
           {!currentUser ? (
@@ -77,23 +90,26 @@ const Header = () => {
               SignIn / SignUp
             </NavLink>
           ) : (
-            <div className="relative group ml-4">
+            <div className="relative ml-4" ref={dropdownRef}>
               <img
                 src={user.photoURL}
                 alt="User"
                 className="w-9 h-9 rounded-full border-2 border-green-500 cursor-pointer"
+                onClick={() => setIsDropdownOpen((prev) => !prev)}
               />
-              <div className="absolute right-0 mt-2 w-44 bg-white dark:bg-gray-800 border rounded shadow-md opacity-0 group-hover:opacity-100 transition-opacity p-3">
-                <p className="text-sm text-gray-700 dark:text-white mb-2">
-                  👤 {currentUser.displayName}
-                </p>
-                <button
-                  onClick={handleLogout}
-                  className="flex items-center text-sm text-red-600 hover:text-red-800"
-                >
-                  <FiLogOut className="mr-2" /> Logout
-                </button>
-              </div>
+              {isDropdownOpen && (
+                <div className="absolute right-0 mt-2 w-44 bg-white dark:bg-gray-800 border rounded shadow-md p-3 z-10">
+                  <p className="text-sm text-gray-700 dark:text-white mb-2">
+                    👤 {currentUser.displayName}
+                  </p>
+                  <button
+                    onClick={handleLogout}
+                    className="flex items-center text-sm text-red-600 hover:text-red-800"
+                  >
+                    <FiLogOut className="mr-2" /> Logout
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </nav>
@@ -155,8 +171,8 @@ const Header = () => {
                 onClick={toggleTheme}
                 className="flex items-center gap-2 text-sm hover:text-green-400"
               >
-                {darkMode ? <BsSun /> : <BsMoon />} 
-                {darkMode? "Light": "Dark"}
+                {darkMode ? <BsSun /> : <BsMoon />}
+                {darkMode ? "Light" : "Dark"}
               </button>
             </div>
 

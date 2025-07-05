@@ -1,17 +1,16 @@
 import { useEffect, useState } from "react";
 import { FaTh, FaList } from "react-icons/fa";
+import { useLoaderData } from "react-router";
 
 const ExploreGardeners = () => {
+  const gardenersData = useLoaderData();
   const [gardeners, setGardeners] = useState([]);
   const [view, setView] = useState("card");
   const [filter, setFilter] = useState("All");
 
   useEffect(() => {
-    fetch("http://localhost:4000/gardeners")
-      .then((res) => res.json())
-      .then((data) => setGardeners(data))
-      .catch((err) => console.error("Failed to fetch gardeners:", err));
-  }, []);
+    setGardeners(gardenersData);
+  }, [gardenersData]);
 
   const filteredGardeners =
     filter === "All"
@@ -25,7 +24,7 @@ const ExploreGardeners = () => {
           <h2 className="text-2xl md:text-3xl font-bold">Explore Gardeners</h2>
           <div className="flex items-center gap-3">
             <select
-              className="border border-gray-300 dark:border-gray-600 px-3 py-1 rounded text-sm bg-white dark:bg-gray-800"
+              className="border border-gray-300 dark:border-gray-600 px-3 py-1 rounded text-sm bg-white dark:bg-gray-800 cursor-pointer"
               onChange={(e) => setFilter(e.target.value)}
               value={filter}
             >
@@ -38,7 +37,9 @@ const ExploreGardeners = () => {
               <FaTh className={`${view === "card" ? "text-green-600" : ""}`} />
             </button>
             <button onClick={() => setView("table")}>
-              <FaList className={`${view === "table" ? "text-green-600" : ""}`} />
+              <FaList
+                className={`${view === "table" ? "text-green-600" : ""}`}
+              />
             </button>
           </div>
         </div>
@@ -66,7 +67,10 @@ const ExploreGardeners = () => {
                   Experience: {gardener.experience}
                 </p>
                 <p className="text-sm text-center">
-                  Shared Tips: <span className="font-bold text-green-600">{gardener.totalTips}</span>
+                  Shared Tips:{" "}
+                  <span className="font-bold text-green-600">
+                    {gardener.totalTips}
+                  </span>
                 </p>
                 <p className="text-sm text-center text-green-700 mt-2">
                   Status: {gardener.status}
@@ -82,11 +86,21 @@ const ExploreGardeners = () => {
             <table className="min-w-full border-collapse border border-gray-300 dark:border-gray-700">
               <thead>
                 <tr className="bg-gray-100 dark:bg-gray-800 text-left">
-                  <th className="p-3 border border-gray-300 dark:border-gray-700">Image</th>
-                  <th className="p-3 border border-gray-300 dark:border-gray-700">Name</th>
-                  <th className="p-3 border border-gray-300 dark:border-gray-700">Gender (Age)</th>
-                  <th className="p-3 border border-gray-300 dark:border-gray-700">Experience</th>
-                  <th className="p-3 border border-gray-300 dark:border-gray-700">Tips</th>
+                  <th className="p-3 border border-gray-300 dark:border-gray-700">
+                    Image
+                  </th>
+                  <th className="p-3 border border-gray-300 dark:border-gray-700">
+                    Name
+                  </th>
+                  <th className="p-3 border border-gray-300 dark:border-gray-700">
+                    Gender (Age)
+                  </th>
+                  <th className="p-3 border border-gray-300 dark:border-gray-700">
+                    Experience
+                  </th>
+                  <th className="p-3 border border-gray-300 dark:border-gray-700">
+                    Tips
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -102,12 +116,18 @@ const ExploreGardeners = () => {
                         className="w-10 h-10 object-cover rounded-full"
                       />
                     </td>
-                    <td className="p-3 border border-gray-300 dark:border-gray-700">{g.name}</td>
+                    <td className="p-3 border border-gray-300 dark:border-gray-700">
+                      {g.name}
+                    </td>
                     <td className="p-3 border border-gray-300 dark:border-gray-700">
                       {g.gender} ({g.age})
                     </td>
-                    <td className="p-3 border border-gray-300 dark:border-gray-700">{g.experience}</td>
-                    <td className="p-3 border border-gray-300 dark:border-gray-700">{g.totalTips}</td>
+                    <td className="p-3 border border-gray-300 dark:border-gray-700">
+                      {g.experience}
+                    </td>
+                    <td className="p-3 border border-gray-300 dark:border-gray-700">
+                      {g.totalTips}
+                    </td>
                   </tr>
                 ))}
               </tbody>

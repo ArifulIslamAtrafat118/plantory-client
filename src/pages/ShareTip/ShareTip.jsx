@@ -1,8 +1,12 @@
 import { useNavigate } from "react-router";
 import "../../index.css";
 import { useState } from "react";
-
+import { useAuth } from "../../context/AuthContext";
+import { convertOffsetToTimes } from "framer-motion";
+import { ToastContainer, toast } from "react-toastify";
 const ShareTip = () => {
+  const { currentUser } = useAuth();
+  console.log(currentUser);
   const [formData, setFormData] = useState({
     title: "",
     plantType: "",
@@ -13,34 +17,76 @@ const ShareTip = () => {
     availability: "Public",
   });
 
-  const user = {
-    name: "Arafat",
-    email: "arafat@gmail.com",
-  };
-
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const payload = {
+    const gardenTip = {
       ...formData,
-      userEmail: user.email,
-      userName: user.name,
-    };
 
-    console.log("Submitting:", payload);
-    // TODO: send to DB via POST
+      author: {
+        uid: currentUser.uid,
+        name: currentUser.displayName,
+        email: currentUser.email,
+        photoURL: currentUser.photoURL,
+      },
+      likes: [],
+    };
+    console.log("Submitting:", gardenTip);
+    const res = await fetch("http://localhost:4000/garden-tips", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(gardenTip),
+    });
+    const resResult = await res.json();
+    if (res.ok) {
+      setFormData({
+        title: "",
+        plantType: "",
+        difficulty: "Easy",
+        description: "",
+        imageUrl: "",
+        category: "Plant Care",
+        availability: "Public",
+      });
+      toast.success("🦄 Wow so easy!", {
+        position: "top-center",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "colored",
+      });
+      <ToastContainer
+        position="top-center"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="colored"
+        transition={Bounce}
+      />;
+    }
+    // console.log(resResult);
   };
   const navigate = useNavigate();
 
   const handleBack = () => {
     navigate(-1);
   };
-  const input =
-    "w-full px-4 py-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500";
+  // const input =
+  //   "w-full px-4 py-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500";
 
   return (
     <section className="min-h-[90vh] bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 py-12 px-4">
@@ -98,9 +144,12 @@ const ShareTip = () => {
             className="input"
           >
             <option>Plant Care</option>
+            <option>Watering</option>
+            <option>Fertilizer</option>
             <option>Composting</option>
             <option>Vertical Gardening</option>
             <option>Hydroponics</option>
+            <option>Others</option>
           </select>
 
           <input
@@ -119,6 +168,7 @@ const ShareTip = () => {
             onChange={handleChange}
             placeholder="Write your tip..."
             required
+            minLength="50"
             className="input md:col-span-2 h-32"
           ></textarea>
 
@@ -135,13 +185,13 @@ const ShareTip = () => {
           <div className="flex flex-col gap-2">
             <input
               type="text"
-              value={user.name}
+              value={currentUser.displayName}
               readOnly
               className="input bg-gray-100 dark:bg-gray-700"
             />
             <input
               type="email"
-              value={user.email}
+              value={currentUser.email}
               readOnly
               className="input bg-gray-100 dark:bg-gray-700"
             />
@@ -160,5 +210,3 @@ const ShareTip = () => {
 };
 
 export default ShareTip;
-
-// tailwind helper class

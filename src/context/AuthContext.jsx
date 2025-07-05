@@ -27,14 +27,17 @@ export const AuthProvider = ({ children }) => {
 
   // Auth actions
   const login = (email, password) => {
+    setLoading(true);
     return signInWithEmailAndPassword(auth, email, password);
   };
 
   const signup = (email, password) => {
+    setLoading(true);
     return createUserWithEmailAndPassword(auth, email, password);
   };
 
   const logout = () => {
+    setLoading(true);
     return signOut(auth);
   };
 
@@ -43,6 +46,7 @@ export const AuthProvider = ({ children }) => {
     login,
     signup,
     logout,
+    loading,
   };
 
   return (

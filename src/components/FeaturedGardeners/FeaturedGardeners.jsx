@@ -12,7 +12,6 @@ const FeaturedGardeners = () => {
       .then((data) => {
         setGardeners(data);
         setFiltered(data);
-        console.log(data);
       })
       .catch((err) => console.error("Failed to fetch gardeners:", err));
   }, []);
