@@ -199,7 +199,7 @@ const ShareTip = () => {
 
           <button
             type="submit"
-            className="md:col-span-2 bg-green-600 text-white py-2 px-6 rounded hover:bg-green-700 transition"
+            className="md:col-span-2 bg-green-600 text-white py-2 px-6 rounded hover:bg-green-700 transition cursor-pointer"
           >
             Submit Tip
           </button>

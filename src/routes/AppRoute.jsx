@@ -40,6 +40,11 @@ export const router = createBrowserRouter(
         },
         {
           path: "/browse-tips",
+          loader: async() =>{
+            const res = await fetch("http://localhost:4000/browse-garden-tips");
+            if(!res.ok) throw new Error("Faild to load Tips!");
+            return await res.json();
+          },
           Component: BrowseTips,
         },
       ],
