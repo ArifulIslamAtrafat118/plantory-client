@@ -92,7 +92,7 @@ const Header = () => {
           ) : (
             <div className="relative ml-4" ref={dropdownRef}>
               <img
-                src={user.photoURL}
+                src={currentUser.photoURL}
                 alt="User"
                 className="w-9 h-9 rounded-full border-2 border-green-500 cursor-pointer"
                 onClick={() => setIsDropdownOpen((prev) => !prev)}

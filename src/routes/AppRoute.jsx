@@ -11,6 +11,7 @@ import PrivateRoute from "./PrivateRoute";
 import LoadingSpinner from "../utils/LoadingSpinner";
 import BrowseTips from "../pages/BrowseTips/BrowseTips";
 import TipDetails from "../pages/TipDetails/TipDetails";
+import MyTips from "../pages/MyTips/MyTips";
 
 export const router = createBrowserRouter(
   [
@@ -26,7 +27,7 @@ export const router = createBrowserRouter(
           path: "/my-tips",
           element: (
             <PrivateRoute>
-              <div className="h-full text-5xl text-center flex justify-center items-center"> My tips shown here...</div>
+              <MyTips/>
             </PrivateRoute>
           ),
         },
