@@ -10,6 +10,7 @@ import ExploreGardeners from "../pages/ExploreGardeners/ExploreGardeners";
 import PrivateRoute from "./PrivateRoute";
 import LoadingSpinner from "../utils/LoadingSpinner";
 import BrowseTips from "../pages/BrowseTips/BrowseTips";
+import TipDetails from "../pages/TipDetails/TipDetails";
 
 export const router = createBrowserRouter(
   [
@@ -47,6 +48,17 @@ export const router = createBrowserRouter(
           },
           Component: BrowseTips,
         },
+        {
+            path: "/tip-details/:id",
+            loader: async ({params}) =>{
+                const res = await fetch(`http://localhost:4000/tip-details/${params.id}`);
+                if(!res.ok) throw new Error("Faild to load Tip Details");
+                return await res.json();
+            },
+            element: <PrivateRoute>
+                <TipDetails/>
+            </PrivateRoute>
+        }
       ],
     },
     {

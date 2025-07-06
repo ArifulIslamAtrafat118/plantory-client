@@ -5,7 +5,7 @@ import { FaThList, FaTh } from "react-icons/fa";
 const BrowseTips = () => {
   const tips = useLoaderData();
   const [filter, setFilter] = useState("All");
-  const [viewMode, setViewMode] = useState("card"); 
+  const [viewMode, setViewMode] = useState("table"); 
 
   const filteredTips =
     filter === "All" ? tips : tips.filter((tip) => tip.difficulty === filter);
@@ -14,6 +14,7 @@ const BrowseTips = () => {
     <section className="py-12 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200">
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between mb-6">
+          <p className="hidden md:flex"></p>
           <h2 className="text-2xl md:text-3xl font-bold text-center md:text-left">
             🌱 Browse Garden Tips
           </h2>

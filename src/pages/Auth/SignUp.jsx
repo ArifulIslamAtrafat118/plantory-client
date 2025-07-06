@@ -45,8 +45,8 @@ const SignUp = () => {
         timer: 800,
         draggable: true,
       });
-      location?.state.pathname
-        ? navigate(location?.state.pathname)
+      location?.state?.pathname
+        ? navigate(location?.state?.pathname)
         : navigate("/");
     } catch (error) {
       alert(error.message);
