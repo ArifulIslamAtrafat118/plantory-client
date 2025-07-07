@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router";
 import "../../index.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { toast } from "react-toastify";
 const ShareTip = () => {
@@ -21,6 +21,21 @@ const ShareTip = () => {
     setFormData({ ...formData, [name]: value });
   };
 
+  //Monitor Theme status
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem("theme") === "dark";
+  });
+  useEffect(() => {
+    const root = window.document.documentElement;
+    if (darkMode) {
+      root.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      root.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    }
+  }, [darkMode]);
+  
   const handleSubmit = async (e) => {
     e.preventDefault();
     const gardenTip = {

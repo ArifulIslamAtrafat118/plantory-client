@@ -15,39 +15,43 @@ const TipDetails = () => {
     return likes.includes(user);
   });
 
-  console.log(liked);
-//   useEffect(() => {
-//     fetch(`http://localhost:4000/tip-details/${id}`)
-//       .then((res) => res.json())
-//       .then((data) => {
-//         setTip(data);
-//         // console.log(data);
-//       });
-//   }, []);
-  const toggleLike = async () => {
-    if (liked) {
-      setLikes(likes.filter((id) => id !== user));
-    } else {
-      setLikes([...likes, user]);
-    }
+  //   useEffect(() => {
+  //     fetch(`http://localhost:4000/tip-details/${id}`)
+  //       .then((res) => res.json())
+  //       .then((data) => {
+  //         setTip(data);
+  //         // console.log(data);
+  //       });
+  //   }, []);
 
+  const updateDbLikes = async (updatedLikes) => {
     try {
-        console.log("inside the FATCH",likes);
-     await fetch(`http://localhost:4000/garden-tip/${tip._id}/like`, {
+      console.log("inside the FATCH", likes);
+      await fetch(`http://localhost:4000/garden-tip/${tip._id}/like`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ likes: likes }),
+        body: JSON.stringify({ likes: updatedLikes }),
       })
         .then((res) => res.json())
         .then((data) => {
           console.log(data);
-          setLiked(!liked);
         });
     } catch (error) {
       console.error("Failed to update like status", error);
     }
+  };
+  const toggleLike = async () => {
+    console.log(liked);
+    if (liked) {
+      setLikes(likes.filter((id) => id !== user));
+      updateDbLikes(likes.filter((id) => id !== user))
+    } else {
+      setLikes([...likes, user]);
+      updateDbLikes([...likes, user])
+    }
+    setLiked(!liked);
   };
 
   return (

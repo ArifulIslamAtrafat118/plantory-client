@@ -1,12 +1,11 @@
 import { useLoaderData, useNavigate, useParams } from "react-router";
 import "../../index.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { toast } from "react-toastify";
 const UpdateTip = () => {
   const { currentUser } = useAuth();
   const currentData = useLoaderData();
-  console.log(currentData);
   const [formData, setFormData] = useState({
     title: currentData.title,
     plantType: currentData.plantType,
@@ -16,6 +15,23 @@ const UpdateTip = () => {
     category: currentData.category,
     availability: currentData.availability,
   });
+
+  //Monitor Theme status
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem("theme") === "dark";
+  });
+  useEffect(() => {
+    const root = window.document.documentElement;
+    if (darkMode) {
+      root.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      root.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    }
+  }, [darkMode]);
+  //Theme code end
+
   const params = useParams();
   const navigate = useNavigate();
   const handleBack = () => {

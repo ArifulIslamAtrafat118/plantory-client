@@ -57,7 +57,7 @@ function MyTips() {
           <p className="text-center text-red-500 mb-4">{errorMessage}</p>
         )}
         {myTips.length === 0 ? (
-          <p className="text-center text-gray-500">
+          <p className="text-center text-2xl md:text-3xl xl:text-4xl text-gray-500">
             You haven't added any tips yet.
           </p>
         ) : (
