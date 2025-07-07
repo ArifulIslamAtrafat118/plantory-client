@@ -72,7 +72,7 @@ const BrowseTips = () => {
                   <img
                     src={tip.imageUrl}
                     alt={tip.title}
-                    className="w-full xl:w-1/3 object-cover"
+                    className="w-full h-64 xl:h-auto xl:w-1/3 object-cover"
                   />
                   <div className="p-4 flex-1 flex flex-col gap-2">
                     <h3 className="text-xl font-semibold mb-1">{tip.title}</h3>
@@ -86,7 +86,7 @@ const BrowseTips = () => {
                       Liked: <span className="font-medium">{tip.likes?.length || 0}</span>
                     </p>
                     <p className="text-sm mb-3 line-clamp-4">
-                      {tip.description?.slice(0, 200)}...
+                      {tip.description?.slice(0, 100)}...
                     </p>
                     <div className="flex justify-end">
                       <Link to={`/tip-details/${tip._id}`} key={tip._id}>

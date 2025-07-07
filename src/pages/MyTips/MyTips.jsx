@@ -7,6 +7,7 @@ import Swal from "sweetalert2";
 function MyTips() {
   const [myTips, setMyTips] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
+  const [loading, setLoading] = useState(true);
   const { currentUser } = useAuth();
   const navigate = useNavigate();
 
@@ -14,7 +15,10 @@ function MyTips() {
     if (!currentUser?.uid) return;
     fetch(`http://localhost:4000/my-tips/user/${currentUser.uid}`)
       .then((res) => res.json())
-      .then((data) => setMyTips(data))
+      .then((data) => {
+        setMyTips(data);
+        setLoading(false);
+      })
       .catch((e) => setErrorMessage(e.message));
   }, [currentUser?.uid]);
 
@@ -56,7 +60,14 @@ function MyTips() {
         {errorMessage && (
           <p className="text-center text-red-500 mb-4">{errorMessage}</p>
         )}
-        {myTips.length === 0 ? (
+        {loading ? (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="skeleton bg-gray-200 dark:bg-gray-700  h-52 md:h-72 w-[100%]"></div>
+            <div className="skeleton bg-gray-200 dark:bg-gray-700  h-52 md:h-72 w-[100%]"></div>
+            <div className="skeleton bg-gray-200 dark:bg-gray-700  h-52 md:h-72 w-[100%]"></div>
+            <div className="skeleton bg-gray-200 dark:bg-gray-700  h-52 md:h-72 w-[100%]"></div>
+          </div>
+        ) : myTips.length === 0 ? (
           <p className="text-center text-2xl md:text-3xl xl:text-4xl text-gray-500">
             You haven't added any tips yet.
           </p>

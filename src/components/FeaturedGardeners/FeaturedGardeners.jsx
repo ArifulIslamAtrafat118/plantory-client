@@ -28,11 +28,11 @@ const FeaturedGardeners = () => {
     <section className="py-12 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200">
       <div className="max-w-7xl mx-auto px-4">
         <h2 className="text-2xl md:text-3xl font-bold text-center mb-6">
-          🌿 Featured Gardeners
+           Featured Gardeners
         </h2>
 
         {/* Filter */}
-        <div className="flex justify-center gap-3 mb-8 flex-wrap">
+        {/* <div className="flex justify-center gap-3 mb-8 flex-wrap">
           {['All', 'Beginner', 'Intermediate', 'Expert'].map((level) => (
             <button
               key={level}
@@ -44,7 +44,7 @@ const FeaturedGardeners = () => {
               {level}
             </button>
           ))}
-        </div>
+        </div> */}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
           {filtered.map((gardener) => (

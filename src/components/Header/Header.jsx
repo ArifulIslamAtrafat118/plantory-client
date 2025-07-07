@@ -27,7 +27,7 @@ const Header = () => {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-  
+
   const [darkMode, setDarkMode] = useState(() => {
     return localStorage.getItem("theme") === "dark";
   });
@@ -71,7 +71,7 @@ const Header = () => {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-5 text-sm font-medium dark:text-white">
+        <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-black dark:text-white">
           {navItems.map(
             ({ name, path, private: isPrivate }) =>
               (!isPrivate || currentUser) && (
@@ -140,13 +140,13 @@ const Header = () => {
           >
             <div className="flex items-center mb-6">
               <img
-                src={user.photoURL}
+                src={currentUser.photoURL}
                 alt="user"
                 className="w-10 h-10 rounded-full mr-3 border-2 border-green-400"
               />
               <div>
-                <p className="font-semibold">{user.displayName}</p>
-                <p className="text-xs text-gray-300">{user.email}</p>
+                <p className="font-semibold">{currentUser.displayName}</p>
+                <p className="text-xs text-gray-300">{currentUser.email}</p>
               </div>
             </div>
 
