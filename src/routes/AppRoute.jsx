@@ -4,14 +4,15 @@ import Home from "../pages/Home/Home";
 import SignUp from "../pages/Auth/SignUp";
 import AuthPage from "../pages/Auth/AuthPage";
 import SignIn from "../pages/Auth/SignIn";
-import ShareTipPage from "../pages/ShareTip/ShareTipPage";
-import ShareTip from "../pages/ShareTip/ShareTip";
+import ShareTipPage from "../pages/ShareAndUpdateTip/ShareTipPage";
+import ShareTip from "../pages/ShareAndUpdateTip/ShareTip";
 import ExploreGardeners from "../pages/ExploreGardeners/ExploreGardeners";
 import PrivateRoute from "./PrivateRoute";
 import LoadingSpinner from "../utils/LoadingSpinner";
 import BrowseTips from "../pages/BrowseTips/BrowseTips";
 import TipDetails from "../pages/TipDetails/TipDetails";
 import MyTips from "../pages/MyTips/MyTips";
+import UpdateTip from "../pages/ShareAndUpdateTip/UpdateTip";
 
 export const router = createBrowserRouter(
   [
@@ -77,13 +78,23 @@ export const router = createBrowserRouter(
       ],
     },
     {
-      path: "/share-tip",
+      path: "/tip",
       element: (
         <PrivateRoute>
           <ShareTipPage />
         </PrivateRoute>
       ),
-      children: [{ index: true, Component: ShareTip }],
+      children: [
+        { path: "/tip/share", Component: ShareTip },
+        { 
+            path: "/tip/update/:id", 
+            loader: async ({params}) =>{
+                const res = await fetch(`http://localhost:4000/tip-details/${params.id}`)
+                if(!res.ok) throw new Error("Faild to load the data for update!")
+                    return await res.json();
+            },
+            Component: UpdateTip },
+      ],
     },
   ],
   {

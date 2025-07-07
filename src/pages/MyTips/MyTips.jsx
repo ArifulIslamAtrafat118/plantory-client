@@ -98,7 +98,7 @@ function MyTips() {
                     </p>
                     <div className="flex gap-4 justify-end items-center">
                       <button
-                        onClick={() => navigate(`/update-tip/${tip._id}`)}
+                        onClick={() => navigate(`/tip/update/${tip._id}`)}
                         className="text-blue-500 hover:text-blue-700 cursor-pointer"
                         title="Edit Tip"
                       >

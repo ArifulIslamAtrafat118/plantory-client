@@ -7,9 +7,9 @@ import { BsSun, BsMoon } from "react-icons/bs";
 import { motion, AnimatePresence, convertOffsetToTimes } from "framer-motion";
 import { useAuth } from "../../context/AuthContext";
 
-const user = {
-  photoURL: "https://i.pravatar.cc/40",
-};
+// const user = {
+//   photoURL: "https://i.pravatar.cc/40",
+// };
 
 const Header = () => {
   const { currentUser, logout } = useAuth();
@@ -55,7 +55,7 @@ const Header = () => {
     { name: "Browse Tips", path: "/browse-tips", icon: "📚" },
     {
       name: "Share a Garden Tip",
-      path: "/share-tip",
+      path: "/tip/share",
       icon: "➕",
       private: true,
     },

@@ -1,43 +1,39 @@
-import { useNavigate } from "react-router";
+import { useLoaderData, useNavigate, useParams } from "react-router";
 import "../../index.css";
 import { useState } from "react";
 import { useAuth } from "../../context/AuthContext";
-import { convertOffsetToTimes } from "framer-motion";
-import { ToastContainer, toast } from "react-toastify";
-const ShareTip = () => {
+import { toast } from "react-toastify";
+const UpdateTip = () => {
   const { currentUser } = useAuth();
-  console.log(currentUser);
+  const currentData = useLoaderData();
+  console.log(currentData);
   const [formData, setFormData] = useState({
-    title: "",
-    plantType: "",
-    difficulty: "Easy",
-    description: "",
-    imageUrl: "",
-    category: "Plant Care",
-    availability: "Public",
+    title: currentData.title,
+    plantType: currentData.plantType,
+    difficulty: currentData.difficulty,
+    description: currentData.description,
+    imageUrl: currentData.imageUrl,
+    category: currentData.category,
+    availability: currentData.availability,
   });
-
+  const params = useParams();
+  const navigate = useNavigate();
+  const handleBack = () => {
+    navigate(-1);
+  };
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleSubmit = async (e) => {
+  const handleUpdate = async (e) => {
     e.preventDefault();
     const gardenTip = {
       ...formData,
-
-      author: {
-        uid: currentUser.uid,
-        name: currentUser.displayName,
-        email: currentUser.email,
-        photoURL: currentUser.photoURL,
-      },
-      likes: [],
     };
-    console.log("Submitting:", gardenTip);
-    const res = await fetch("http://localhost:4000/garden-tips", {
-      method: "POST",
+    console.log("Updating:", gardenTip);
+    const res = await fetch(`http://localhost:4000/tip/update/${params.id}`, {
+      method: "PUT",
       headers: {
         "Content-Type": "application/json",
       },
@@ -48,15 +44,27 @@ const ShareTip = () => {
       setFormData({
         title: "",
         plantType: "",
-        difficulty: "Easy",
+        difficulty: "",
         description: "",
         imageUrl: "",
-        category: "Plant Care",
-        availability: "Public",
+        category: "",
+        availability: "",
       });
-      toast.success("Thanks for sharing these great tips!", {
+      navigate(-1);
+      toast.success("Your Tip is updated!", {
         position: "top-center",
-        autoClose: 5000,
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "colored",
+      });
+    } else {
+      toast.success("Faild to Update!", {
+        position: "top-center",
+        autoClose: 3000,
         hideProgressBar: false,
         closeOnClick: false,
         pauseOnHover: true,
@@ -67,13 +75,6 @@ const ShareTip = () => {
     }
     // console.log(resResult);
   };
-  const navigate = useNavigate();
-
-  const handleBack = () => {
-    navigate(-1);
-  };
-  // const input =
-  //   "w-full px-4 py-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500";
 
   return (
     <section className="min-h-[90vh] bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 py-12 px-4">
@@ -86,11 +87,11 @@ const ShareTip = () => {
         </button>
 
         <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">
-          ➕ Share a Garden Tip
+          Update Your Tip
         </h2>
 
         <form
-          onSubmit={handleSubmit}
+          onSubmit={handleUpdate}
           className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-green-50 dark:bg-gray-800 p-8 rounded-lg shadow-md"
         >
           <input
@@ -118,6 +119,7 @@ const ShareTip = () => {
             value={formData.difficulty}
             onChange={handleChange}
             className="input"
+            required
           >
             <option>Easy</option>
             <option>Medium</option>
@@ -129,6 +131,7 @@ const ShareTip = () => {
             value={formData.category}
             onChange={handleChange}
             className="input"
+            required
           >
             <option>Plant Care</option>
             <option>Watering</option>
@@ -164,6 +167,7 @@ const ShareTip = () => {
             value={formData.availability}
             onChange={handleChange}
             className="input"
+            required
           >
             <option>Public</option>
             <option>Hidden</option>
@@ -188,7 +192,7 @@ const ShareTip = () => {
             type="submit"
             className="md:col-span-2 bg-green-600 text-white py-2 px-6 rounded hover:bg-green-700 transition cursor-pointer"
           >
-            Submit Tip
+            Update Tip
           </button>
         </form>
       </div>
@@ -196,4 +200,4 @@ const ShareTip = () => {
   );
 };
 
-export default ShareTip;
+export default UpdateTip;
