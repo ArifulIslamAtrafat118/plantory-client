@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useLoaderData } from "react-router";
 import { FaThList, FaTh } from "react-icons/fa";
+import { MdKeyboardDoubleArrowDown } from "react-icons/md";
+import { Tooltip } from "react-tooltip";
 
 const TopTrendingTips = () => {
   const [tips, setTips] = useState([]);
@@ -11,10 +13,9 @@ const TopTrendingTips = () => {
     fetch("http://localhost:4000/trending-tips")
       .then((res) => res.json())
       .then((data) => {
-        setTips(data)
+        setTips(data);
         setLoading(false);
       });
-    
   }, []);
   console.log(tips);
   return (
@@ -142,6 +143,21 @@ const TopTrendingTips = () => {
             </table>
           </div>
         )}
+
+        <div className=" w-[7xl] mt-6 lg:mt-7 lg:flex justify-center-safe text-4xl">
+          <Link to="/browse-tips">
+            
+            <a
+              data-tooltip-id="explore-more"
+              data-tooltip-content="Explore More"
+              data-tooltip-variant="success"
+              className="hidden lg:block"
+            >
+              <MdKeyboardDoubleArrowDown />
+            </a>
+            <Tooltip id="explore-more" place="right" />
+          </Link>
+        </div>
       </div>
     </section>
   );
