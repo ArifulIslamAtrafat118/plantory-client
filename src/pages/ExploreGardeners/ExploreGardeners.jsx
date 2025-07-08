@@ -55,7 +55,7 @@ const ExploreGardeners = () => {
                 <img
                   src={gardener.image}
                   alt={gardener.name}
-                  className="w-24 h-24 object-cover rounded-full mx-auto border-4 border-green-500"
+                  className={`w-24 h-24 object-cover rounded-full mx-auto border-4 ${gardener.status === "active"? "border-green-500" : "border-red-400"} `}
                 />
                 <h3 className="text-xl font-semibold text-center mt-4">
                   {gardener.name}

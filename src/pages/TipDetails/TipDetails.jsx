@@ -25,13 +25,16 @@ const TipDetails = () => {
 
   const updateDbLikes = async (updatedLikes) => {
     try {
-      await fetch(`https://plantory-server.vercel.app/garden-tip/${tip._id}/like`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ likes: updatedLikes }),
-      });
+      await fetch(
+        `https://plantory-server.vercel.app/garden-tip/${tip._id}/like`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ likes: updatedLikes }),
+        }
+      );
     } catch (error) {
       console.error("Failed to update like status", error);
     }
@@ -76,14 +79,19 @@ const TipDetails = () => {
         <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
           Post At:{"  "} {localTime(tip.createAt)}
         </p>
-        <div className="mb-4">
-          <button
-            onClick={toggleLike}
-            className="flex items-center gap-2 text-green-600 hover:text-green-800"
-          >
-            {liked ? <FaHeart /> : <FaRegHeart />} Like ({likes?.length})
-          </button>
-        </div>
+        {tip.availability === "Public" ? (
+          <div className="mb-4">
+            <button
+              onClick={toggleLike}
+              className="flex items-center gap-2 text-green-600 hover:text-green-800"
+            >
+              {liked ? <FaHeart /> : <FaRegHeart />} Like ({likes?.length})
+            </button>
+          </div>
+        ) : (
+          ""
+        )}
+
         <p className="whitespace-pre-line leading-relaxed text-gray-700 dark:text-gray-200">
           {tip.description}
         </p>
