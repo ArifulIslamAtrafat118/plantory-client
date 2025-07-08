@@ -75,7 +75,15 @@ const Header = () => {
           {navItems.map(
             ({ name, path, private: isPrivate }) =>
               (!isPrivate || currentUser) && (
-                <NavLink to={path} key={path} className="nav-link">
+                <NavLink
+                  to={path}
+                  key={path}
+                  className={({ isActive }) =>
+                    isActive
+                      ? "nav-link pb-2 border-b-1 border-green-600"
+                      : "nav-link pb-2"
+                  }
+                >
                   {name}
                 </NavLink>
               )
@@ -138,17 +146,21 @@ const Header = () => {
             transition={{ duration: 0.3 }}
             className="fixed inset-0 z-40 bg-gray-900 dark:bg-black text-white w-3/4 sm:w-1/2 md:hidden shadow-lg p-6"
           >
-            <div className="flex items-center mb-6">
-              <img
-                src={currentUser.photoURL}
-                alt="user"
-                className="w-10 h-10 rounded-full mr-3 border-2 border-green-400"
-              />
-              <div>
-                <p className="font-semibold">{currentUser.displayName}</p>
-                <p className="text-xs text-gray-300">{currentUser.email}</p>
+            {currentUser ? (
+              <div className="flex items-center mb-6">
+                <img
+                  src={currentUser.photoURL}
+                  alt="user"
+                  className="w-10 h-10 rounded-full mr-3 border-2 border-green-400"
+                />
+                <div>
+                  <p className="font-semibold">{currentUser.displayName}</p>
+                  <p className="text-xs text-gray-300">{currentUser.email}</p>
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="mb-8"></div>
+            )}
 
             <ul className="space-y-4 flex flex-col ">
               {navItems.map(
@@ -157,7 +169,11 @@ const Header = () => {
                     <li key={path} className="">
                       <NavLink
                         to={path}
-                        className="flex items-center gap-3 hover:text-green-400 transition"
+                        className={({ isActive }) =>
+                          isActive
+                            ? "flex items-center gap-3 hover:text-green-400 transition bg-black dark:bg-gray-800"
+                            : "flex items-center gap-3 hover:text-green-400 transition"
+                        }
                         onClick={() => setMenuOpen(false)}
                       >
                         <span>{icon}</span> {name}
@@ -178,12 +194,21 @@ const Header = () => {
             </div>
 
             <div className="mt-6">
-              <button
-                onClick={handleLogout}
-                className="flex items-center gap-2 text-sm text-red-400 hover:text-red-600"
-              >
-                <FiLogOut /> Logout
-              </button>
+              {currentUser ? (
+                <button
+                  onClick={handleLogout}
+                  className="flex items-center gap-2 text-sm text-red-400 hover:text-red-600"
+                >
+                  <FiLogOut /> Logout
+                </button>
+              ) : (
+                <NavLink
+                  to="/auth/sign-in"
+                  className=" bg-green-500 hover:bg-green-600 text-white px-4 py-1.5 rounded"
+                >
+                  SignIn / SignUp
+                </NavLink>
+              )}
             </div>
           </motion.div>
         )}
