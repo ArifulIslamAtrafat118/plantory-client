@@ -23,7 +23,6 @@ const SignUp = () => {
   });
   const { currentUser, signup, googleSignIn } = useAuth();
   const location = useLocation();
-  console.log(location);
   const navigate = useNavigate();
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -33,7 +32,6 @@ const SignUp = () => {
     e.preventDefault();
     try {
       const userCredential = await signup(formData.email, formData.password);
-      console.log(userCredential);
       await updateProfile(userCredential.user, {
         displayName: formData.name,
         photoURL: formData.photoURL,

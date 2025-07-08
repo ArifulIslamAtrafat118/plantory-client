@@ -30,7 +30,7 @@ const LatestBlog = () => {
         <div className="flex items-center justify-between mb-6">
           <p className="hidden md:flex"></p>
           <h2 className="text-2xl md:text-3xl font-bold text-center md:text-left">
-            Latest Blog
+            Latest Blogs
           </h2>
           <div className="flex gap-2">
             <button

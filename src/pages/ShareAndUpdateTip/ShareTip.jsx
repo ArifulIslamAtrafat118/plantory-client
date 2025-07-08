@@ -49,7 +49,7 @@ const ShareTip = () => {
       },
       likes: [],
     };
-    console.log("Submitting:", gardenTip);
+    // console.log("Submitting:", gardenTip);
     const res = await fetch("http://localhost:4000/garden-tips", {
       method: "POST",
       headers: {

@@ -47,7 +47,6 @@ const UpdateTip = () => {
     const gardenTip = {
       ...formData,
     };
-    console.log("Updating:", gardenTip);
     const res = await fetch(`http://localhost:4000/tip/update/${params.id}`, {
       method: "PUT",
       headers: {

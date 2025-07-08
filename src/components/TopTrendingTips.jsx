@@ -17,7 +17,6 @@ const TopTrendingTips = () => {
         setLoading(false);
       });
   }, []);
-  console.log(tips);
   return (
     <section className="py-12 bg-green-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
       <div className="max-w-7xl mx-auto px-4">
