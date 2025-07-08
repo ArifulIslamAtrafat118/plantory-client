@@ -10,7 +10,6 @@ const TipDetails = () => {
   const user = currentUser.uid;
   const [tip, setTip] = useState(initialTipData);
   const [likes, setLikes] = useState(initialTipData?.likes || []);
-  console.log("Likes after state: ", likes);
   const [liked, setLiked] = useState(() => {
     return likes.includes(user);
   });
@@ -26,42 +25,45 @@ const TipDetails = () => {
 
   const updateDbLikes = async (updatedLikes) => {
     try {
-      console.log("inside the FATCH", likes);
       await fetch(`http://localhost:4000/garden-tip/${tip._id}/like`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ likes: updatedLikes }),
-      })
-        .then((res) => res.json())
-        .then((data) => {
-          console.log(data);
-        });
+      });
     } catch (error) {
       console.error("Failed to update like status", error);
     }
   };
   const toggleLike = async () => {
-    console.log(liked);
     if (liked) {
       setLikes(likes.filter((id) => id !== user));
-      updateDbLikes(likes.filter((id) => id !== user))
+      updateDbLikes(likes.filter((id) => id !== user));
     } else {
       setLikes([...likes, user]);
-      updateDbLikes([...likes, user])
+      updateDbLikes([...likes, user]);
     }
     setLiked(!liked);
   };
-
+  const localTime = (isoString) => {
+    const date = new Date(isoString);
+    const pad = (n) => (n < 10 ? "0" + n : n);
+    const converted = `${pad(date.getDate())}-${pad(
+      date.getMonth() + 1
+    )}-${date.getFullYear()} | ${pad(date.getHours())} : ${pad(
+      date.getMinutes()
+    )}`;
+    return converted;
+  };
   return (
-    <section className="py-12 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+    <section className="py-12 bg-green-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
       <div className="max-w-4xl mx-auto px-4">
         <div className="mb-6">
           <img
             src={tip.imageUrl}
             alt={tip.title}
-            className="w-full h-64 object-cover rounded"
+            className="w-full h-64 lg:h-96 object-cover rounded"
           />
         </div>
         <h2 className="text-3xl font-bold mb-2">{tip.title}</h2>
@@ -70,6 +72,9 @@ const TipDetails = () => {
         </p>
         <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
           By <span className="font-medium">{tip.author?.name}</span>
+        </p>
+        <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
+          Post At:{"  "} {localTime(tip.createAt)}
         </p>
         <div className="mb-4">
           <button
