@@ -50,7 +50,7 @@ Top-rated gardening tips voted by users.
 
 | Browse Tips | Tip Details | My Tips |
 |-------------|-------------|----------|
-| ![Browse](https://i.imgur.com/fVbExov.png) | ![Details](https://i.imgur.com/I2HE4nM.png) | ![My Tips](https://i.imgur.com/UpKHf9M.png) |
+| ![Browse](https://i.ibb.co/RkdfShZQ/Screenshot-2025-07-09-044959.png) | ![Details](https://i.ibb.co/KxC3S7pr/Screenshot-2025-07-09-050809.png) | ![My Tips](https://i.imgur.com/UpKHf9M.png) |
 
 ---
 
@@ -64,10 +64,69 @@ Express · MongoDB · REST API
 
 ---
 
+## 🔍 Folder Overview
+```bash
+plantory/
+├── .firebase/
+├── dist/
+├── node_modules/
+├── public/
+├── src/
+│ ├── assets/
+│ ├── components/
+│ │ ├── Banner.jsx
+│ │ ├── FeaturedGarden.jsx
+│ │ ├── Footer.jsx
+│ │ ├── Header.jsx
+│ │ ├── LatestBlogs.jsx
+│ │ ├── StatsOverview.jsx
+│ │ └── TopTrendingTips.jsx
+│ ├── context/
+│ │ ├── AuthContext.jsx
+│ ├── firebase/
+│ │ ├── firebase.js
+│ │ └── firebase.init.js
+│ ├── layouts/
+│ │ └── RootLayout.jsx
+│ ├── Pages/
+│ │ ├── AuthPage.jsx
+│ │ ├── SignIn.jsx
+│ │ ├── SignUp.jsx
+│ │ ├── BrowseTips/
+│ │ │ └── BrowseTips.jsx
+│ │ ├── ExploreGarden/
+│ │ │ └── ExploreGarden.jsx
+│ │ ├── Home/
+│ │ │ └── Home.jsx
+│ │ ├── MyTips/
+│ │ │ └── MyTips.jsx
+│ │ ├── ShareAndUpdate/
+│ │ │ ├── ShareTip.jsx
+│ │ │ ├── ShareTipPage.jsx
+│ │ │ └── UpdateTip.jsx
+│ │ ├── TipDetails/
+│ │ │ ├── TipDetails.jsx
+│ │ │ └── ErrorPage.jsx
+│ ├── routes/
+│ │ ├── AppRoute.jsx
+│ │ └── PrivateRoute.jsx
+│ ├── utils/
+│ │ └── LoadingSpinner.jsx
+│ ├── App.css
+│ ├── App.jsx
+│ ├── index.css
+│ └── main.jsx
+├── .env
+├── .firebase/
+├── .gitignore
+├── firebase.json
+└── README.md
+```
+
 ## 🙋‍♂️ Author
 
 **Ariful Islam Arafat**  
-🌐 [LinkedIn](https://www.linkedin.com/in/arifulislamarafat)
+🌐 [LinkedIn](https://www.linkedin.com/in/ariful-islam-arafat-870617290/)
 
 ---
 
@@ -76,6 +135,16 @@ Express · MongoDB · REST API
 Clone the project and install dependencies:
 
 ```bash
-git clone https://github.com/your-username/plantory.git
+git clone https://github.com/Programming-Hero-Web-Course4/b11a10-client-side-ArifulIslamAtrafat118.git
 cd plantory
 npm install
+```
+Start the development server:
+
+```bash
+npm run dev
+```
+Set up .env file for Firebase and MongoDB configs.
+
+## 📬 Feedback
+Have suggestions or want to contribute? Feel free to open issues or pull requests. Your feedback makes this project grow! 🌱
