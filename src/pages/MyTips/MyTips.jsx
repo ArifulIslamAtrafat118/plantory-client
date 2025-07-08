@@ -13,7 +13,7 @@ function MyTips() {
 
   useEffect(() => {
     if (!currentUser?.uid) return;
-    fetch(`http://localhost:4000/my-tips/user/${currentUser.uid}`)
+    fetch(`https://plantory-server.vercel.app/my-tips/user/${currentUser.uid}`)
       .then((res) => res.json())
       .then((data) => {
         setMyTips(data);
@@ -34,7 +34,7 @@ function MyTips() {
     }).then(async (result) => {
       if (result.isConfirmed) {
         try {
-          await fetch(`http://localhost:4000/garden-tip/${id}`, {
+          await fetch(`https://plantory-server.vercel.app/garden-tip/${id}`, {
             method: "DELETE",
           });
           setMyTips((prev) => prev.filter((tip) => tip._id !== id));

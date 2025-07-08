@@ -10,7 +10,7 @@ const LatestBlog = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("http://localhost:4000/latest-blog")
+    fetch("https://plantory-server.vercel.app/latest-blog")
       .then((res) => res.json())
       .then((data) => {
         setTips(data);

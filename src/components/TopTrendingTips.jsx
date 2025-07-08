@@ -10,7 +10,7 @@ const TopTrendingTips = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("http://localhost:4000/trending-tips")
+    fetch("https://plantory-server.vercel.app/trending-tips")
       .then((res) => res.json())
       .then((data) => {
         setTips(data);

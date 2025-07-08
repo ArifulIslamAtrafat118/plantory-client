@@ -7,7 +7,7 @@ const FeaturedGardeners = () => {
   const [filter, setFilter] = useState("All");
 
   useEffect(() => {
-    fetch("http://localhost:4000/gardeners/active")
+    fetch("https://plantory-server.vercel.app/gardeners/active")
       .then((res) => res.json())
       .then((data) => {
         setGardeners(data);

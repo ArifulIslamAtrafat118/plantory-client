@@ -37,7 +37,7 @@ export const router = createBrowserRouter(
         {
           path: "/explore-gardeners",
           loader: async () => {
-            const res = await fetch("http://localhost:4000/gardeners");
+            const res = await fetch("https://plantory-server.vercel.app/gardeners");
             if (!res.ok) throw new Error("Faild to load Gardeners!");
             return await res.json();
           },
@@ -46,7 +46,7 @@ export const router = createBrowserRouter(
         {
           path: "/browse-tips",
           loader: async() =>{
-            const res = await fetch("http://localhost:4000/browse-garden-tips");
+            const res = await fetch("https://plantory-server.vercel.app/browse-garden-tips");
             if(!res.ok) throw new Error("Faild to load Tips!");
             return await res.json();
           },
@@ -55,7 +55,7 @@ export const router = createBrowserRouter(
         {
             path: "/tip-details/:id",
             loader: async ({params}) =>{
-                const res = await fetch(`http://localhost:4000/tip-details/${params.id}`);
+                const res = await fetch(`https://plantory-server.vercel.app/tip-details/${params.id}`);
                 if(!res.ok) throw new Error("Faild to load Tip Details");
                 return await res.json();
             },
@@ -91,7 +91,7 @@ export const router = createBrowserRouter(
         { 
             path: "/tip/update/:id", 
             loader: async ({params}) =>{
-                const res = await fetch(`http://localhost:4000/tip-details/${params.id}`)
+                const res = await fetch(`https://plantory-server.vercel.app/tip-details/${params.id}`)
                 if(!res.ok) throw new Error("Faild to load the data for update!")
                     return await res.json();
             },

@@ -50,7 +50,7 @@ const ShareTip = () => {
       likes: [],
     };
     // console.log("Submitting:", gardenTip);
-    const res = await fetch("http://localhost:4000/garden-tips", {
+    const res = await fetch("https://plantory-server.vercel.app/garden-tips", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

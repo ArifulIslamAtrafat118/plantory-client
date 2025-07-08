@@ -49,7 +49,7 @@ const Footer = () => {
             <h2 className="text-lg font-semibold mb-3">Follow Us</h2>
             <div className="flex gap-4">
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/arifulislam118/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-green-600"
@@ -73,7 +73,7 @@ const Footer = () => {
                 <FaInstagram size={20} />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/ariful-islam-arafat-870617290/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-green-600"

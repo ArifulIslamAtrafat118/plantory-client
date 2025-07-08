@@ -47,7 +47,7 @@ const UpdateTip = () => {
     const gardenTip = {
       ...formData,
     };
-    const res = await fetch(`http://localhost:4000/tip/update/${params.id}`, {
+    const res = await fetch(`https://plantory-server.vercel.app/tip/update/${params.id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

@@ -15,7 +15,7 @@ const TipDetails = () => {
   });
 
   //   useEffect(() => {
-  //     fetch(`http://localhost:4000/tip-details/${id}`)
+  //     fetch(`https://plantory-server.vercel.app/tip-details/${id}`)
   //       .then((res) => res.json())
   //       .then((data) => {
   //         setTip(data);
@@ -25,7 +25,7 @@ const TipDetails = () => {
 
   const updateDbLikes = async (updatedLikes) => {
     try {
-      await fetch(`http://localhost:4000/garden-tip/${tip._id}/like`, {
+      await fetch(`https://plantory-server.vercel.app/garden-tip/${tip._id}/like`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
