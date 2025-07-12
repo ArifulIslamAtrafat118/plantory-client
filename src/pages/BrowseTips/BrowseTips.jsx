@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLoaderData } from "react-router";
+import { Link, useLoaderData, useNavigation } from "react-router";
 import { FaThList, FaTh } from "react-icons/fa";
 
 const BrowseTips = () => {

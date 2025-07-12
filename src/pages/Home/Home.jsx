@@ -9,7 +9,7 @@ import StatsOverview from "../../components/StatsOverview";
 function Home() {
   const [stats, setStats] = useState([])
   useEffect(()=>{
-    fetch("http://localhost:4000/site-stats").then(res=>res.json()).then(data=>setStats(data));
+    fetch("https://plantory-server.vercel.app/site-stats").then(res=>res.json()).then(data=>setStats(data));
   }, []);
   return (
     <>

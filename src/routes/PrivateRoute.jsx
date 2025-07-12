@@ -9,7 +9,7 @@ function PrivateRoute({ children }) {
   
   if (loading) return <LoadingSpinner />;
   else if (!currentUser) {
-    return <Navigate to="/auth/sign-in" state={location} />;
+    return <Navigate to="/sign-in" state={location} />;
   } else return children;
 }
 

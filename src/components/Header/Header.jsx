@@ -6,6 +6,7 @@ import { HiOutlineMenuAlt3, HiOutlineX } from "react-icons/hi";
 import { BsSun, BsMoon } from "react-icons/bs";
 import { motion, AnimatePresence, convertOffsetToTimes } from "framer-motion";
 import { useAuth } from "../../context/AuthContext";
+import { Tooltip } from "react-tooltip";
 
 // const user = {
 //   photoURL: "https://i.pravatar.cc/40",
@@ -93,19 +94,27 @@ const Header = () => {
           </button>
           {!currentUser ? (
             <NavLink
-              to="/auth/sign-in"
+              to="/sign-in"
               className="ml-4 bg-green-500 hover:bg-green-600 text-white px-4 py-1.5 rounded"
             >
               SignIn / SignUp
             </NavLink>
           ) : (
             <div className="relative ml-4" ref={dropdownRef}>
+              <a
+              data-tooltip-id="userImage"
+              data-tooltip-content={currentUser.displayName}
+              data-tooltip-variant="success"
+              className=""
+            >
               <img
                 src={currentUser.photoURL}
                 alt="User"
                 className="w-9 h-9 rounded-full border-2 border-green-500 cursor-pointer"
                 onClick={() => setIsDropdownOpen((prev) => !prev)}
               />
+            </a>
+            <Tooltip id="userImage" place="bottom-end" />
               {isDropdownOpen && (
                 <div className="absolute right-0 mt-2 w-44 bg-white dark:bg-gray-800 border rounded shadow-md p-3 z-10">
                   <p className="text-sm text-gray-700 dark:text-white mb-2">
@@ -203,7 +212,7 @@ const Header = () => {
                 </button>
               ) : (
                 <NavLink
-                  to="/auth/sign-in"
+                  to="/sign-in"
                   className=" bg-green-500 hover:bg-green-600 text-white px-4 py-1.5 rounded"
                 >
                   SignIn / SignUp

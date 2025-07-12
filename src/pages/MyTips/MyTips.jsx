@@ -3,23 +3,90 @@ import { useAuth } from "../../context/AuthContext";
 import { Link, useNavigate } from "react-router";
 import { FaEdit, FaTrash, FaEye } from "react-icons/fa";
 import Swal from "sweetalert2";
+import { toast } from "react-toastify";
 
 function MyTips() {
   const [myTips, setMyTips] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState(true);
-  const { currentUser } = useAuth();
+  const { currentUser, logout } = useAuth();
   const navigate = useNavigate();
+  console.log(currentUser?.accessToken);
+
+  // useEffect(() => {
+  //   if (!currentUser?.uid) return;
+  //   fetch(`http://localhost:4000/my-tips/user/${currentUser.uid}`, {
+  //     method: "GET",
+  //     headers: {
+  //       "Content-Type": "application/json",
+  //       "Authorization": `Bearer ${currentUser?.accessToken}`,
+  //     },
+  //   })
+  //     .then((res) => res.json())
+  //     .then((data) => {
+  //       console.log(data)
+  //       setMyTips(data);
+  //       setLoading(false);
+  //     })
+  //     .catch((e) => setErrorMessage(e.message));
+  // }, [currentUser?.uid]);
 
   useEffect(() => {
     if (!currentUser?.uid) return;
-    fetch(`https://plantory-server.vercel.app/my-tips/user/${currentUser.uid}`)
-      .then((res) => res.json())
-      .then((data) => {
+
+    const fetchMyTips = async () => {
+      try {
+        const res = await fetch(
+          `http://localhost:4000/my-tips/user/${currentUser.uid}`,
+          {
+            method: "GET",
+            //this hardcode token is given for find a Forbidden access error
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjQ3YWU0OWM0YzlkM2ViODVhNTI1NDA3MmMzMGQyZThlNzY2MWVmZTEiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJpZnVsIElzbGFtIEFyYWZhdCIsInBpY3R1cmUiOiJodHRwczovL2xoMy5nb29nbGV1c2VyY29udGVudC5jb20vYS9BQ2c4b2NLN0h3YmxUeGJldXlMMXBsN0dBYzg1V3ZERWVsMy1MUXpvaDdrY0hoNGtDcElyQ3ptZT1zOTYtYyIsImlzcyI6Imh0dHBzOi8vc2VjdXJldG9rZW4uZ29vZ2xlLmNvbS9wbGFudG9yeS05NjM2OCIsImF1ZCI6InBsYW50b3J5LTk2MzY4IiwiYXV0aF90aW1lIjoxNzUyMjQxODg1LCJ1c2VyX2lkIjoiQTNTUE5sbHlMc1JEcUdkdmJlbEZyQmxWNmpWMiIsInN1YiI6IkEzU1BObGx5THNSRHFHZHZiZWxGckJsVjZqVjIiLCJpYXQiOjE3NTIyNDE4ODUsImV4cCI6MTc1MjI0NTQ4NSwiZW1haWwiOiJhcmFmYXRhcmlmdWxpc2xhbTYxMUBnbWFpbC5jb20iLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExNjk1ODM4MjUwMzQ0MTEwNDQxNSJdLCJlbWFpbCI6WyJhcmFmYXRhcmlmdWxpc2xhbTYxMUBnbWFpbC5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJnb29nbGUuY29tIn19.CjpmaImhv_lb_iLKCMegwZDhhT-a6s-Bd_e4ciZvfRJitjNWdr-K-CSAR836jKhuHd3w5f16XpaDFiDuYLcIMt9c8jyWUeNBD9be3wb6Snq-EHw2ITpma0KyRFd0KLI6_5tvrjsw5WzcuFr0HijMI7aq87vYnq4ZK3FJsesYoM3jzu2ho7pcJuRlzUfxjhHnVKkmz_uQ4GOt1nYz1kL9KfT_WYmABV0rYsobVijx0T230fODPw0majuIO4UkxghYSUbMzxGmisQAZpwcSZouEcgT5sj49_AmoVLiWXaqIPYCqcgq5xDlrwz_qYU5n2miTPVQbxsyjzNxRBvC6qWqEQ`,
+            },
+          }
+        );
+
+        if (!res.ok) {
+          if (res.status === 401) {
+            setErrorMessage("Unauthorized access. Please login again.");
+            logout();
+          } else if (res.status === 403) {
+            setErrorMessage("Forbidden access. Please login again.");
+            logout()
+              // .then(
+              //   toast.error("Forbidden Access! Please signin again.", {
+              //     position: "top-center",
+              //     autoClose: 5000,
+              //     hideProgressBar: false,
+              //     closeOnClick: false,
+              //     pauseOnHover: true,
+              //     draggable: true,
+              //     progress: undefined,
+              //     theme: "colored",
+              //   })
+              // )
+              .then(()=>{navigate("/sign-in")});
+          } else if (res.status >= 500) {
+            setErrorMessage(`Server error: ${res.status}`);
+          } else {
+            setErrorMessage("Something went wrong.");
+          }
+          return;
+        }
+
+        const data = await res.json();
         setMyTips(data);
+      } catch (e) {
+        console.error("Fetch error:", e);
+        setErrorMessage("Something went wrong while loading your data.");
+      } finally {
         setLoading(false);
-      })
-      .catch((e) => setErrorMessage(e.message));
+      }
+    };
+
+    fetchMyTips();
   }, [currentUser?.uid]);
 
   const handleDelete = (id) => {
@@ -57,9 +124,9 @@ function MyTips() {
           {" "}
           My Garden Tips
         </h2>
-        {errorMessage && (
+        {/* {errorMessage && (
           <p className="text-center text-red-500 mb-4">{errorMessage}</p>
-        )}
+        )} */}
         {loading ? (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="skeleton bg-gray-200 dark:bg-gray-700  h-52 md:h-72 w-[100%]"></div>
@@ -67,6 +134,10 @@ function MyTips() {
             <div className="skeleton bg-gray-200 dark:bg-gray-700  h-52 md:h-72 w-[100%]"></div>
             <div className="skeleton bg-gray-200 dark:bg-gray-700  h-52 md:h-72 w-[100%]"></div>
           </div>
+        ) : errorMessage ? (
+          <p className="text-center text-xl lg:text-2xl py-24 text-red-700 mb-4">
+            {errorMessage}
+          </p>
         ) : myTips.length === 0 ? (
           <p className="text-center text-2xl md:text-3xl xl:text-4xl text-gray-500">
             You haven't added any tips yet.

@@ -144,7 +144,7 @@ const SignUp = () => {
         </button>
         <p className="text-sm mt-4 text-center text-gray-700 dark:text-gray-300">
           Already have an account?{" "}
-          <Link to="/auth/sign-in" className="text-green-600 hover:underline">
+          <Link to="/sign-in" className="text-green-600 hover:underline">
             Sign In
           </Link>
         </p>

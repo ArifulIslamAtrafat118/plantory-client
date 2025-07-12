@@ -20,24 +20,28 @@ export const router = createBrowserRouter(
     {
       path: "/",
       Component: RootLayout,
-      errorElement: <ErrorPage/>,
+      errorElement: <ErrorPage />,
       children: [
         {
           index: true,
+          fallbackElement: <LoadingSpinner />,
+
           Component: Home,
         },
         {
           path: "/my-tips",
           element: (
             <PrivateRoute>
-              <MyTips/>
+              <MyTips />
             </PrivateRoute>
           ),
         },
         {
           path: "/explore-gardeners",
           loader: async () => {
-            const res = await fetch("https://plantory-server.vercel.app/gardeners");
+            const res = await fetch(
+              "https://plantory-server.vercel.app/gardeners"
+            );
             if (!res.ok) throw new Error("Faild to load Gardeners!");
             return await res.json();
           },
@@ -45,36 +49,37 @@ export const router = createBrowserRouter(
         },
         {
           path: "/browse-tips",
-          loader: async() =>{
-            const res = await fetch("https://plantory-server.vercel.app/browse-garden-tips");
-            if(!res.ok) throw new Error("Faild to load Tips!");
+          loader: async () => {
+            const res = await fetch(
+              "https://plantory-server.vercel.app/browse-garden-tips"
+            );
+            if (!res.ok) throw new Error("Faild to load Tips!");
             return await res.json();
           },
+          hydrateFallback: LoadingSpinner,
           Component: BrowseTips,
         },
         {
-            path: "/tip-details/:id",
-            loader: async ({params}) =>{
-                const res = await fetch(`https://plantory-server.vercel.app/tip-details/${params.id}`);
-                if(!res.ok) throw new Error("Faild to load Tip Details");
-                return await res.json();
-            },
-            element: <PrivateRoute>
-                <TipDetails/>
+          path: "/tip-details/:id",
+          loader: async ({ params }) => {
+            const res = await fetch(
+              `https://plantory-server.vercel.app/tip-details/${params.id}`
+            );
+            if (!res.ok) throw new Error("Faild to load Tip Details");
+            return await res.json();
+          },
+          element: (
+            <PrivateRoute>
+              <TipDetails />
             </PrivateRoute>
-        }
-      ],
-    },
-    {
-      path: "/auth",
-      Component: AuthPage,
-      children: [
+          ),
+        },
         {
-          path: "/auth/sign-up",
+          path: "/sign-up",
           Component: SignUp,
         },
         {
-          path: "/auth/sign-in",
+          path: "/sign-in",
           Component: SignIn,
         },
       ],
@@ -88,14 +93,17 @@ export const router = createBrowserRouter(
       ),
       children: [
         { path: "/tip/share", Component: ShareTip },
-        { 
-            path: "/tip/update/:id", 
-            loader: async ({params}) =>{
-                const res = await fetch(`https://plantory-server.vercel.app/tip-details/${params.id}`)
-                if(!res.ok) throw new Error("Faild to load the data for update!")
-                    return await res.json();
-            },
-            Component: UpdateTip },
+        {
+          path: "/tip/update/:id",
+          loader: async ({ params }) => {
+            const res = await fetch(
+              `https://plantory-server.vercel.app/tip-details/${params.id}`
+            );
+            if (!res.ok) throw new Error("Faild to load the data for update!");
+            return await res.json();
+          },
+          Component: UpdateTip,
+        },
       ],
     },
   ],

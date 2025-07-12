@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Lottie from "lottie-react";
 import gardenAnim from "../../assets/animations/garden.json";
@@ -13,6 +13,10 @@ const SignIn = () => {
   const { googleSignIn, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  // console.log("rendering:", location);
+  // useEffect(()=>{
+  //   window.location.reload();
+  // },[])
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
@@ -56,6 +60,7 @@ const SignIn = () => {
       exit={{ opacity: 0 }}
       className="relative min-h-screen  flex items-center justify-center bg-green-50 dark:bg-gray-900 px-4 overflow-hidden"
     >
+    <div className="">
       <Lottie
         animationData={gardenAnim}
         loop={true}
@@ -63,7 +68,7 @@ const SignIn = () => {
       />
       <div className="relative z-10 bg-gray-100 dark:bg-gray-800 p-8 rounded-lg shadow-lg max-w-md w-full">
         <h2 className="text-2xl font-semibold text-center mb-6 text-gray-800 dark:text-white">
-          Welcome Back 
+          Welcome Back
         </h2>
         <form onSubmit={handleLogin} className="space-y-4">
           <input
@@ -96,9 +101,9 @@ const SignIn = () => {
           Sign in with Google
         </button>
         <p className="text-sm mt-4 text-center text-gray-700 dark:text-gray-300">
-          Don’t have an account?{" "}
+          Don't have an account?{" "}
           <Link
-            to="/auth/sign-up"
+            to="/sign-up"
             state={location.state}
             className="text-green-600 hover:underline"
           >
@@ -106,6 +111,7 @@ const SignIn = () => {
           </Link>
         </p>
       </div>
+    </div>
     </motion.div>
   );
 };
